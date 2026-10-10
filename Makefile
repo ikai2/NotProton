@@ -80,7 +80,7 @@ DEPS := $(OBJS:.o=.d)
         npload npload-tests \
         overlay-shim-bench iconmaker icon \
         appinfo helpers-install ntdll-resolve bridge runcheck compatcheck envpasscheck \
-        compatsvc-check prefixstate-check defaults-check compatpage-check defaults-drift shortcutcheck scriptcheck envcheck buildcheck settingscheck routecheck bridgecheck gamedrivecheck extdrivecheck launchercheck bundlecheck launch-shell activatecheck FORCE
+        compatsvc-check prefixstate-check defaults-check compatpage-check defaults-drift shortcutcheck scriptcheck envcheck buildcheck settingscheck routecheck bridgecheck licensecheck gamedrivecheck extdrivecheck launchercheck bundlecheck launch-shell activatecheck FORCE
 
 APP_PAYLOAD := app/Sources/NotProtonApp/Resources/payload
 
@@ -146,6 +146,10 @@ runnervariantcheck:
 	@if [ ! -f dylib/tests/runnervariantcheck.sh ]; then \
 		$(call SKIP,runnervariantcheck,dylib/tests/runnervariantcheck.sh); exit 0; fi; \
 	sh dylib/tests/runnervariantcheck.sh dylib/feats/compat_run.sh
+
+licensecheck:
+	@if [ ! -f dylib/tests/licensecheck.sh ]; then $(call SKIP,licensecheck,dylib/tests/licensecheck.sh); exit 0; fi; \
+	sh dylib/tests/licensecheck.sh dylib/feats/compat_run.sh
 
 gamedrivecheck:
 	@if [ ! -f dylib/tests/gamedrivecheck.sh ]; then $(call SKIP,gamedrivecheck,dylib/tests/gamedrivecheck.sh); exit 0; fi; \
