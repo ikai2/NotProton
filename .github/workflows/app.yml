@@ -184,6 +184,7 @@ jobs:
           make -s settingscheck
           make -s routecheck
           make -s bridgecheck
+          make -s licensecheck
           make -s gamedrivecheck
           make -s extdrivecheck
           make -s launchercheck
